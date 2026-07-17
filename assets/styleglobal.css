@@ -1,0 +1,133 @@
+/* *{
+    margin: 0;
+    padding: 0;
+   box-sizing: border-box;
+}
+
+p{
+    font-size: 40px;
+    color:  #13c9e9;
+    font-family: 'helvetica', sans-serif;
+    letter-spacing: 4px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+#span1{
+    color : green;
+}
+#span2{
+    color : yellow;
+}
+#span3{
+    color : blue;
+}
+
+img{
+    width: 60px;
+    height: 60px;
+
+}
+
+input{
+    width: 300px;
+    height: 40px;
+    border-radius: 5px;
+    border: 2px solid #e412c8;
+    margin : 5px;
+
+}
+
+button{
+    width: 100px;
+    height: 40px;
+    border-radius: 5px;
+    border: 2px solid #e412c8;
+    background-color: #15c7a0;
+    color: white;
+    font-weight: bold;
+    cursor : help;
+} */
+
+
+/* . permet de selectionnner une class
+# permet de selectionner un id */
+
+/* nb : un id est unique dans une page html, alors qu'une class peut etre utilisée plusieurs fois. */
+
+
+.paragraphe1{
+
+    color : green;
+    font-size : 40px;
+    font-weight : bold;
+    text-transform : uppercase;
+
+}
+.paragraphe2{
+
+    color : rgb(231, 247, 12);
+    font-size : 40px;
+    font-weight : bold;
+    text-transform : uppercase;
+
+}
+.paragraphe3{
+
+    color : rgb(11, 38, 158);
+    font-size : 40px;
+    font-weight : bold;
+    text-transform : uppercase;
+
+}
+
+p span{
+    font-size: 70px;
+    color: red;
+}
+
+
+input[type="email"]{
+    
+    border-radius: 10px;
+    border: 2px solid red;
+    width: 400px;
+    height: 200px;
+    margin : 10px
+
+}
+
+
+
+
+img[src$=".png"]{
+
+      width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 3px solid black;
+
+}
+
+img[src$=".png"]:focus{
+    width: 250px;
+    height: 250px;
+    border-radius: 40%;
+    border: 3px solid red;
+    transition: ease-in-out 0.9;
+}
+
+article > p {
+    color: orange;
+
+}
+
+li:nth-child(even){
+    background-color:   cyan ;
+
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 50px;
+}
+
+
