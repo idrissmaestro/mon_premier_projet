@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>🌳 Forêts du Gabon · cours DevOps</title>
+  <style>
+    /* –– reset & base –– */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #f4f7f2;
+      color: #1f2e1b;
+      line-height: 1.5;
+      padding: 1.5rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* –– conteneur principal –– */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      background: white;
+      border-radius: 28px;
+      box-shadow: 0 8px 24px rgba(0, 20, 0, 0.06);
+      padding: 2rem 1.5rem;
+      flex: 1;
+    }
+
+    /* –– entête –– */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2.5rem;
+      border-bottom: 2px solid #d0e0c0;
+      padding-bottom: 1.25rem;
+    }
+
+    .header h1 {
+      font-size: 2rem;
+      font-weight: 500;
+      letter-spacing: -0.3px;
+      color: #1b4d1f;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .header h1 span {
+      background: #e3efd9;
+      padding: 0.2rem 0.8rem;
+      border-radius: 60px;
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #2a5a2a;
+      margin-left: 0.5rem;
+    }
+
+    .badge-devops {
+      background: #d4e2ca;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 450;
+      color: #1d3a1a;
+      border: 1px solid #b8cfaa;
+    }
+
+    /* –– intro –– */
+    .intro {
+      background: #eaf3e4;
+      padding: 1.5rem 2rem;
+      border-radius: 24px;
+      margin-bottom: 2.8rem;
+      border-left: 6px solid #3c7842;
+    }
+
+    .intro p {
+      font-size: 1.2rem;
+      max-width: 800px;
+    }
+
+    .intro strong {
+      color: #1f5a24;
+      font-weight: 600;
+    }
+
+    /* –– grille carte –– */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem 1.8rem;
+      margin-bottom: 3rem;
+    }
+
+    .card {
+      background: #fbfdf9;
+      border-radius: 24px;
+      padding: 1.5rem 1.2rem 1.8rem;
+      box-shadow: 0 4px 12px rgba(0, 30, 10, 0.04);
+      border: 1px solid #dce9d2;
+      transition: all 0.1s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      border-color: #9bbd8a;
+      background: #f8fcf5;
+    }
+
+    .card h3 {
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: #1f4b23;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card h3 i {
+      font-style: normal;
+      font-size: 1.6rem;
+    }
+
+    .card p {
+      margin-bottom: 0.9rem;
+      color: #2f3f2b;
+      font-size: 0.98rem;
+      flex: 1;
+    }
+
+    .card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0.2rem 0 0.8rem;
+    }
+
+    .card ul li {
+      padding: 0.3rem 0 0.3rem 1.6rem;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="%233c7842" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>') left center no-repeat;
+      background-size: 1.1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .card .chiffre {
+      font-weight: 600;
+      color: #1b6121;
+      background: #e1efd6;
+      display: inline-block;
+      padding: 0.1rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      align-self: flex-start;
+      margin-top: 0.2rem;
+    }
+
+    /* –– section supplémentaire (forêt en chiffres) –– */
+    .stats {
+      background: #e8f0e1;
+      border-radius: 28px;
+      padding: 1.8rem 2rem;
+      margin: 2rem 0 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 1.5rem 2rem;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-item .nombre {
+      font-size: 2.4rem;
+      font-weight: 500;
+      color: #194d1e;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+
+    .stat-item .label {
+      font-size: 1rem;
+      color: #2c4d27;
+      border-top: 1px solid #b8cfaa;
+      padding-top: 0.3rem;
+      margin-top: 0.2rem;
+    }
+
+    /* –– footer / lien –– */
+    .footer-note {
+      margin-top: 2.5rem;
+      border-top: 1px solid #d6e5c9;
+      padding-top: 1.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      color: #375f33;
+      font-size: 0.95rem;
+    }
+
+    .footer-note a {
+      color: #236b2a;
+      text-decoration: none;
+      border-bottom: 1px dotted #7ca072;
+    }
+
+    .footer-note a:hover {
+      border-bottom: 2px solid #2b7a33;
+    }
+
+    .footer-note .etudiants {
+      background: #ddecd2;
+      padding: 0.2rem 1.2rem;
+      border-radius: 60px;
+      font-size: 0.9rem;
+    }
+
+    /* –– responsive ajustements –– */
+    @media (max-width: 700px) {
+      body {
+        padding: 0.8rem;
+      }
+      .container {
+        padding: 1.2rem 1rem;
+      }
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+      }
+      .header h1 {
+        font-size: 1.8rem;
+        flex-wrap: wrap;
+      }
+      .header h1 span {
+        margin-left: 0;
+        font-size: 0.8rem;
+      }
+      .intro {
+        padding: 1.2rem 1.2rem;
+      }
+      .intro p {
+        font-size: 1rem;
+      }
+      .stats {
+        flex-direction: column;
+        align-items: center;
+        padding: 1.5rem 1rem;
+      }
+      .stat-item .nombre {
+        font-size: 2rem;
+      }
+      .grid {
+        gap: 1.2rem;
+      }
+      .footer-note {
+        flex-direction: column;
+        gap: 0.8rem;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 1.2rem 1rem;
+      }
+      .card h3 {
+        font-size: 1.3rem;
+      }
+      .badge-devops {
+        font-size: 0.8rem;
+        padding: 0.3rem 1rem;
+      }
+    }
+
+    /* –– petit + pour la touche « pas trop IA » –– */
+    .legere-ombre {
+      box-shadow: 0 2px 6px rgba(0, 30, 0, 0.02);
+    }
+    .btn-ressource {
+      background: transparent;
+      border: 1px solid #7da072;
+      border-radius: 60px;
+      padding: 0.2rem 1.2rem;
+      font-size: 0.8rem;
+      color: #2b5a2b;
+      cursor: default;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- en-tête -->
+  <header class="header">
+    <h1>
+      🌿 Forêts du Gabon
+      <span>🌍</span>
+    </h1>
+    <div class="badge-devops">
+      ⚙️ DevOps · cours 2026
+    </div>
+  </header>
+
+  <!-- message d'accueil -->
+  <div class="intro">
+    <p>
+      <strong>🌱 Étudiants, bienvenue !</strong> Ce site est une <strong>ressource pédagogique</strong> 
+      pour découvrir les écosystèmes forestiers du Gabon. 
+      Conçu simplement — sans fioritures — pour que vous puissiez explorer, apprendre et vous inspirer.
+    </p>
+  </div>
+
+  <!-- grille des forêts -->
+  <div class="grid">
+
+    <div class="card">
+      <h3><i>🌳</i> Forêt équatoriale</h3>
+      <p>Couverture dense et humide, véritable « poumon vert » d’Afrique centrale. Elle abrite des essences rares et une faune exceptionnelle.</p>
+      <ul>
+        <li>Okoumé, Kevazingo, Dibetou</li>
+        <li>Gorilles, éléphants de forêt</li>
+      </ul>
+      <span class="chiffre">~ 80 % du territoire</span>
+    </div>
+
+    <div class="card">
+      <h3><i>🌴</i> Forêts marécageuses</h3>
+      <p>Le long des fleuves et dans les zones inondables. Ces forêts jouent un rôle clé dans la régulation de l’eau et le stockage du carbone.</p>
+      <ul>
+        <li>Raphia, fougères arborescentes</li>
+        <li>Hippopotames, crocodiles</li>
+      </ul>
+      <span class="chiffre">> 10 % du pays</span>
+    </div>
+
+    <div class="card">
+      <h3><i>🌲</i> Forêts de montagne</h3>
+      <p>Sur les massifs du Chaillu, du Cristal et du Mayombe. Une biodiversité unique, avec des espèces endémiques adaptées à l'altitude.</p>
+      <ul>
+        <li>Podocarpus, orchidées</li>
+        <li>Singes, oiseaux rares</li>
+      </ul>
+      <span class="chiffre">± 5 % du couvert</span>
+    </div>
+
+    <div class="card">
+      <h3><i>🌱</i> Mangroves & littoral</h3>
+      <p>Écosystème salé entre terre et océan. Les mangroves gabonaises protègent les côtes et abritent une faune marine et aviaire.</p>
+      <ul>
+        <li>Palétuviers, tannes</li>
+        <li>Tortues, oiseaux migrateurs</li>
+      </ul>
+      <span class="chiffre">~ 1 500 km²</span>
+    </div>
+  </div>
+
+  <!-- mini stats / faits -->
+  <div class="stats">
+    <div class="stat-item">
+      <div class="nombre">23 M ha</div>
+      <div class="label">superficie forestière</div>
+    </div>
+    <div class="stat-item">
+      <div class="nombre">~ 88 %</div>
+      <div class="label">taux de couverture</div>
+    </div>
+    <div class="stat-item">
+      <div class="nombre">+ 600</div>
+      <div class="label">espèces d'arbres</div>
+    </div>
+    <div class="stat-item">
+      <div class="nombre">2e</div>
+      <div class="label">rang en Afrique (forêt)</div>
+    </div>
+  </div>
+
+  <!-- note pédagogique + footer -->
+  <div class="footer-note">
+    <div>
+      <span class="etudiants">👩‍🎓👨‍🎓 ressource pour le cours DevOps</span>
+      <span style="margin-left: 0.8rem; opacity: 0.8;">· forêts du Gabon ·</span>
+    </div>
+    <div>
+      <a href="#">📘 documentation</a>
+      <span style="margin: 0 0.5rem;">·</span>
+      <span class="btn-ressource">🌐 données ouvertes</span>
+    </div>
+  </div>
+
+  <!-- petit message discret -->
+  <div style="margin-top: 1.2rem; font-size: 0.85rem; color: #4d6b47; border-top: 1px solid #dce9d2; padding-top: 1.2rem; text-align: center; opacity: 0.7;">
+    🌿 Conçu pour l’apprentissage — libre de réutilisation — Forêts du Gabon, patrimoine mondial.
+  </div>
+
+</div>
+<!-- fin container -->
+</body>
+</html>
